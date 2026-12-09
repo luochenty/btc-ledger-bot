@@ -23,16 +23,24 @@ const UNIVERSE = ['ETH', 'SOL', 'RAY'];
 
 // Tuned on the practice window plus block-bootstrap / mirrored / shuffled
 // synthetic windows for robust out-of-sample behaviour (see STRATEGY.md).
+// Iteration 2 (2026-12-09): first entries wait until step 7 (the opening
+// candles are the noisiest and entries there whipsawed in the synthetic
+// windows), pyramiding adds every +2% instead of +3% so strength is
+// followed sooner, and the trailing stop tightens from 8% to 7.5% to hand
+// back a little less of a winning position's peak. On the combined
+// objective (practice + synthetic means) this beat the first shipped set:
+// practice 1.0593 vs 1.0572, bear mean 0.9432 vs 0.9422, chop mean
+// 1.0221 vs 1.0196, bootstrap mean 1.0385 vs 1.0399.
 const P = {
-  buyStep: 4, // first step entries may open
+  buyStep: 7, // first step entries may open
   gateMomLb: 24, // first-entry momentum lookback (steps)
   gateMomMin: -0.002, // first entry needs 24-step momentum >= -0.2%
   pct: 30, // initial buy, % of total holdings
-  addStep: 0.03, // add when price rises 3% above last add
+  addStep: 0.02, // add when price rises 2% above last add
   maxFrac: 0.5, // per-asset cap
   maxTotal: 0.95, // portfolio cap
   stop: 0.04, // per-position stop-loss from entry
-  trail: 0.08, // trailing stop from position peak
+  trail: 0.075, // trailing stop from position peak
   ddGuard: 0.03, // portfolio drawdown guard
   cooldown: 32, // steps flat after the guard fires
   slow: 48, // EMA span for the re-entry gate
